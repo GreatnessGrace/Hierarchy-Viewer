@@ -1,13 +1,13 @@
 <ul>
-  <ng-container *ngTemplateOutlet="renderNode; context: { $implicit: root }"></ng-container>
+  <ng-container *ngTemplateOutlet="renderNode; context: { $implicit: root, isRoot: true }"></ng-container>
 </ul>
 
-<ng-template #renderNode let-node>
+<ng-template #renderNode let-node let-isRoot="isRoot">
   <li>
-    {{ node }}
+    <span *ngIf="!isRoot">- </span>{{ node }}
     <ul *ngIf="getChildren(node).length > 0">
       <ng-container *ngFor="let child of getChildren(node)">
-        <ng-container *ngTemplateOutlet="renderNode; context: { $implicit: child }"></ng-container>
+        <ng-container *ngTemplateOutlet="renderNode; context: { $implicit: child, isRoot: false }"></ng-container>
       </ng-container>
     </ul>
   </li>
