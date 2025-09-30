@@ -1,0 +1,14 @@
+<ul>
+  <ng-container *ngTemplateOutlet="renderNode; context: { $implicit: root }"></ng-container>
+</ul>
+
+<ng-template #renderNode let-node>
+  <li>
+    {{ node }}
+    <ul *ngIf="getChildren(node).length > 0">
+      <ng-container *ngFor="let child of getChildren(node)">
+        <ng-container *ngTemplateOutlet="renderNode; context: { $implicit: child }"></ng-container>
+      </ng-container>
+    </ul>
+  </li>
+</ng-template>
